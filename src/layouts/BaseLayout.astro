@@ -32,17 +32,19 @@ const alternateUrls = languages.map((code) => ({
 }));
 const ogImage = new URL(image, Astro.site);
 const siteNames: Record<Lang, string> = {
-  en: 'ZCZR Insulated Drinkware',
-  es: 'ZCZR Menaje Isotérmico',
-  fr: 'ZCZR Gobelets Isothermes',
-  zh: 'ZCZR 不锈钢保温饮具',
+  en: 'ZCZR Drinkware',
+  es: 'ZCZR Menaje',
+  fr: 'ZCZR Gobelets',
+  zh: 'ZCZR 饮具',
+  ru: 'ZCZR Посуда для напитков',
 };
-const ogLocales: Record<Lang, string> = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', zh: 'zh_CN' };
+const ogLocales: Record<Lang, string> = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', zh: 'zh_CN', ru: 'ru_RU' };
 const skipLabels: Record<Lang, string> = {
   en: 'Skip to content',
   es: 'Saltar al contenido',
   fr: 'Aller au contenu',
   zh: '跳到主要内容',
+  ru: 'Перейти к содержимому',
 };
 const siteName = siteNames[lang];
 const legalName = 'Wuxi Zhenchuang Zhuorui International Trade Co., Ltd.';
@@ -69,7 +71,7 @@ const organizationSchema = {
     email: contact.email,
     telephone: contact.tel,
     areaServed: contact.regionEn,
-    availableLanguage: ['English', 'Spanish', 'French', 'Chinese'],
+    availableLanguage: ['English', 'Spanish', 'French', 'Chinese', 'Russian'],
   })),
   sameAs: [],
 };
@@ -90,11 +92,11 @@ const organizationSchema = {
     {noIndex && <meta name="robots" content="noindex" />}
     <script is:inline>
       (() => {
-        const supported = ['es', 'fr', 'zh'];
+        const supported = ['es', 'fr', 'zh', 'ru'];
         const path = window.location.pathname;
         if (path !== '/' && path !== '') return;
         const browser = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
-        const detected = browser.startsWith('fr') ? 'fr' : browser.startsWith('zh') ? 'zh' : browser.startsWith('es') ? 'es' : 'en';
+        const detected = browser.startsWith('fr') ? 'fr' : browser.startsWith('zh') ? 'zh' : browser.startsWith('es') ? 'es' : browser.startsWith('ru') ? 'ru' : 'en';
         let stored = null;
         try { stored = localStorage.getItem('zczr-language'); } catch {}
         const target = stored && ['en', ...supported].includes(stored) ? stored : detected;

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { products } from '../../data/products';
+import { ui } from '../../i18n/ui';
+
+const modelCount = String(products.length).padStart(2, '0');
+const categoryCount = String(Object.keys(ui.ru.categories).length).padStart(2, '0');
+const filters = [
+  { value: 'all', label: 'Все модели' },
+  { value: 'insulated', label: ui.ru.categories.insulated },
+  { value: 'glass', label: ui.ru.categories.glass },
+  { value: 'mixing', label: ui.ru.categories.mixing },
+  { value: 'plastic', label: ui.ru.categories.plastic },
+];
+---
+
+<BaseLayout
+  title="Ассортимент посуды для напитков"
+  description="Референсные модели ZCZR для OEM- и ODM-посуды: термокружки, стеклянные стаканы, чашки с мешалкой и пластиковые стаканы."
+  current="shop"
+  lang="ru"
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__top">
+        <span class="eyebrow">Посуда / Референсный ассортимент 2026</span>
+        <span class="page-hero__meta">OEM / ODM · Исин, Уси, Цзянсу</span>
+      </div>
+      <h1>Сфокусированный <em>ассортимент.</em></h1>
+      <div class="page-hero__bottom">
+        <p>Референсные модели в категориях термокружек, стеклянных стаканов, чашек с мешалкой и пластиковых стаканов. Используйте их как отправную точку: цвета, логотипы, отделка, объёмы и упаковка разрабатываются под ваш проект.</p>
+        <div class="page-hero__meta">
+          <span>Моделей: {modelCount}</span>
+          <span>Категорий: {categoryCount}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="collection-toolbar">
+    <div class="collection-toolbar__inner">
+      <div class="filter-group" role="group" aria-label="Фильтр по категории">
+        {filters.map((category) => (
+          <button
+            class:list={['filter-button', { 'is-active': category.value === 'all' }]}
+            type="button"
+            data-filter={category.value}
+            aria-pressed={category.value === 'all' ? 'true' : 'false'}
+          >
+            {category.label}
+          </button>
+        ))}
+      </div>
+      <span class="collection-count" data-collection-count>Моделей: {modelCount}</span>
+    </div>
+  </div>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="collection-grid">
+        {products.map((product, index) => (
+          <ProductCard product={product} index={index} lang="ru" />
+        ))}
+        <div class="collection-empty" data-collection-empty hidden>
+          <h3>В этой категории пока нет моделей.</h3>
+          <p>Выберите другую категорию или посмотрите весь референсный ассортимент.</p>
+        </div>
+      </div>
+
+      <div class="collection-feature reveal">
+        <div class="collection-feature__media">
+          <img src="/images/company.webp" alt="Зона ресепшн и брендовая стена ZCZR" width="1800" height="1013" loading="lazy" />
+        </div>
+        <div class="collection-feature__copy">
+          <span class="eyebrow eyebrow--light">Нужна отправная точка?</span>
+          <h2>Пришлите бриф — мы соберём ассортимент.</h2>
+          <p>Сообщите объём, отделку, логотип, целевое количество и рынок. Мы порекомендуем референсную модель и подтвердим порядок получения образцов.</p>
+          <a class="btn btn--outline-light" href="/ru/contact/">Связаться с командой <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Newsletter lang="ru" />
+</BaseLayout>

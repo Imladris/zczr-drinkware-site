@@ -1,7 +1,7 @@
 const qs = (selector, scope = document) => scope.querySelector(selector);
 const qsa = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 const pageLang = document.documentElement.lang;
-const tr = (en, es, fr, zh) => ({ en, es, fr, zh }[pageLang] || en);
+const tr = (en, es, fr, zh, ru) => ({ en, es, fr, zh, ru }[pageLang] || en);
 
 /* ---------------------------------------------------------
    Header + reveal
@@ -71,7 +71,7 @@ const setMenu = (open) => {
   menu.classList.toggle('is-open', open);
   menu.setAttribute('aria-hidden', String(!open));
   menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? tr('Close menu', 'Cerrar menú', 'Fermer le menu', '关闭菜单') : tr('Open menu', 'Abrir menú', 'Ouvrir le menu', '打开菜单'));
+  menuToggle.setAttribute('aria-label', open ? tr('Close menu', 'Cerrar menú', 'Fermer le menu', '关闭菜单', 'Закрыть меню') : tr('Open menu', 'Abrir menú', 'Ouvrir le menu', '打开菜单', 'Открыть меню'));
   document.body.classList.toggle('is-locked', open);
   if (open) menuClose?.focus();
 };
@@ -137,7 +137,7 @@ const closeVideo = () => {
 const openVideo = (trigger) => {
   if (!videoModal || !videoFrame) return;
   const id = trigger.dataset.videoId;
-  const title = trigger.dataset.videoTitle || tr('Field film', 'Película de campo', 'Film terrain', '现场影片');
+  const title = trigger.dataset.videoTitle || tr('Field film', 'Película de campo', 'Film terrain', '现场影片', 'Видео с производства');
   if (!id) return;
   videoTrigger = trigger;
   videoLabel.textContent = title;
@@ -175,11 +175,11 @@ qsa('[data-newsletter-form]').forEach((form) => {
     const input = qs('input[type="email"]', form);
     const note = form.parentElement?.querySelector('[data-newsletter-note]');
     if (!input?.value || !input.checkValidity()) {
-      if (note) note.textContent = tr('Please enter a valid email address.', 'Introduce un correo electrónico válido.', 'Saisissez une adresse e-mail valide.', '请输入有效的电子邮箱地址。');
+      if (note) note.textContent = tr('Please enter a valid email address.', 'Introduce un correo electrónico válido.', 'Saisissez une adresse e-mail valide.', '请输入有效的电子邮箱地址。', 'Введите корректный адрес e-mail.');
       input?.focus();
       return;
     }
-    if (note) note.textContent = tr('You are on the list. (Demo — no email was sent.)', 'Estás en la lista. (Demo: no se ha enviado ningún correo.)', 'Vous êtes inscrit. (Démo — aucun e-mail envoyé.)', '已加入列表。（演示：未发送邮件。）');
+    if (note) note.textContent = tr('You are on the list. (Demo — no email was sent.)', 'Estás en la lista. (Demo: no se ha enviado ningún correo.)', 'Vous êtes inscrit. (Démo — aucun e-mail envoyé.)', '已加入列表。（演示：未发送邮件。）', 'Вы в списке. (Демо — письмо не отправлено.)');
     form.reset();
   });
 });
@@ -262,6 +262,23 @@ if (contactForm) {
         default: '表单未能发送，请重试或直接联系我们。',
       },
     },
+    ru: {
+      successTitle: 'Запрос успешно отправлен',
+      successBody: 'Наша коммерческая команда получила ваш запрос и ответит в течение 2 рабочих дней.',
+      errorTitle: 'Сообщение не отправлено',
+      emailAction: 'Написать нам напрямую',
+      errors: {
+        required_fields: 'Заполните все обязательные поля.',
+        invalid_email: 'Введите корректный адрес e-mail.',
+        consent_required: 'Подтвердите согласие на обработку контакта.',
+        message_too_short: 'Добавьте немного больше деталей в сообщение.',
+        rate_limited: 'Слишком много попыток. Подождите несколько минут и повторите.',
+        payload_too_large: 'Сообщение слишком длинное. Сократите его и повторите.',
+        send_failed: 'Сервис e-mail не смог отправить сообщение. Повторите попытку или свяжитесь с нами напрямую.',
+        network: 'Ошибка сети. Проверьте подключение и повторите.',
+        default: 'Форму не удалось отправить. Повторите попытку или свяжитесь с нами напрямую.',
+      },
+    },
   };
 
   const feedback = feedbackCopy[pageLang] || feedbackCopy.en;
@@ -332,13 +349,13 @@ if (contactForm) {
     const originalLabel = submit?.innerHTML;
     if (submit) {
       submit.disabled = true;
-      submit.textContent = tr('Sending…', 'Enviando…', 'Envoi…', '发送中…');
+      submit.textContent = tr('Sending…', 'Enviando…', 'Envoi…', '发送中…', 'Отправка…');
     }
     contactForm.setAttribute('aria-busy', 'true');
     clearFeedback();
 
     const payload = Object.fromEntries(new FormData(contactForm).entries());
-    payload.locale = ['es', 'fr', 'zh'].includes(pageLang) ? pageLang : 'en';
+    payload.locale = ['es', 'fr', 'zh', 'ru'].includes(pageLang) ? pageLang : 'en';
     payload.page = window.location.pathname;
 
     try {
@@ -394,7 +411,7 @@ const applyFilter = (filter) => {
     button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
   });
   if (collectionCount) {
-    collectionCount.textContent = `${String(visible).padStart(2, '0')} ${tr('models', 'modelos', 'modèles', '款')}`;
+    collectionCount.textContent = `${String(visible).padStart(2, '0')} ${tr('models', 'modelos', 'modèles', '款', 'моделей')}`;
   }
   if (collectionEmpty) collectionEmpty.hidden = visible > 0;
 };

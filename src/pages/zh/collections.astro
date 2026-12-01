@@ -9,17 +9,16 @@ const modelCount = String(products.length).padStart(2, '0');
 const categoryCount = String(Object.keys(ui.zh.categories).length).padStart(2, '0');
 const filters = [
   { value: 'all', label: '全部型号' },
-  { value: 'tumblers', label: ui.zh.categories.tumblers },
-  { value: 'bottles', label: ui.zh.categories.bottles },
-  { value: 'jugs', label: ui.zh.categories.jugs },
-  { value: 'kettles', label: ui.zh.categories.kettles },
-  { value: 'coffee', label: ui.zh.categories.coffee },
+  { value: 'insulated', label: ui.zh.categories.insulated },
+  { value: 'glass', label: ui.zh.categories.glass },
+  { value: 'mixing', label: ui.zh.categories.mixing },
+  { value: 'plastic', label: ui.zh.categories.plastic },
 ];
 ---
 
 <BaseLayout
-  title="保温饮具系列"
-  description="探索 ZCZR 的 OEM 与 ODM 保温饮具参考型号：不锈钢保温杯、水瓶、壶、茶壶和咖啡杯。"
+  title="饮具系列"
+  description="探索 ZCZR 的 OEM 与 ODM 饮具参考型号：保温杯、玻璃杯、搅拌杯和塑料杯。"
   current="shop"
   lang="zh"
 >
@@ -31,7 +30,7 @@ const filters = [
       </div>
       <h1>一个<em>专注的</em>系列。</h1>
       <div class="page-hero__bottom">
-        <p>三十四款参考型号，涵盖保温杯、水瓶、壶、茶壶和咖啡杯。可将它们作为起点；颜色、标志、表面工艺、容量和包装都会围绕你的项目开发。</p>
+        <p>涵盖保温杯、玻璃杯、搅拌杯和塑料杯的参考型号。可将它们作为起点；颜色、标志、表面工艺、容量和包装都会围绕你的项目开发。</p>
         <div class="page-hero__meta">
           <span>{modelCount} 个型号</span>
           <span>{categoryCount} 个品类</span>

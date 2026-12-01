@@ -1,0 +1,359 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products } from '../../data/products';
+import { localizeProduct } from '../../i18n/products.es';
+import { primaryContact } from '../../data/contacts';
+
+const featured = products.filter((product) => product.featured);
+const tumbler = localizeProduct(products.find((product) => product.slug === '1688-1078067502639')!, 'ru');
+const bottle = localizeProduct(products.find((product) => product.slug === '1688-1079729776645')!, 'ru');
+const jug = localizeProduct(products.find((product) => product.slug === '1688-790219051220')!, 'ru');
+const spotlight = tumbler;
+---
+
+<BaseLayout
+  title="Посуда для напитков OEM и ODM"
+  description="ZCZR — производственно-торговая компания в Исине, Уси, Цзянсу, специализирующаяся на OEM и ODM посуде для напитков: термокружках, стеклянных стаканах, чашках с мешалкой и пластиковых стаканах."
+  current="home"
+  lang="ru"
+>
+  <section class="hero-b2b">
+    <div class="hero-b2b__inner">
+      <div class="hero-b2b__copy">
+        <div class="hero-b2b__kicker">
+          <i></i>
+          <span>OEM &amp; ODM · Посуда для напитков</span>
+        </div>
+        <h1>Посуда для напитков, <em>созданная для вашего бренда.</em></h1>
+        <p class="hero-b2b__lead">
+          Производственно-торговый партнёр по термокружкам, стеклянным стаканам, чашкам с мешалкой и пластиковым стаканам. Мы сопровождаем международных закупщиков от образца-эталона до производства, контроля качества и экспортной упаковки.
+        </p>
+        <div class="hero-b2b__company">
+          <span>Wuxi Zhenchuang Zhuorui International Trade Co., Ltd.</span>
+          <i></i>
+          <span>Штаб-квартира в Исине · завод в Юнкане</span>
+        </div>
+        <div class="hero-b2b__actions">
+          <a class="btn btn--solid" href="/ru/contact/">Запросить цену <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--outline" href="/ru/collections/">Смотреть посуду</a>
+        </div>
+        <div class="hero-b2b__facts">
+          <div class="hero-b2b__fact"><strong>OEM / ODM</strong><span>Программы под заказ</span></div>
+          <div class="hero-b2b__fact"><strong>Образцы</strong><span>Доступны для оценки</span></div>
+          <div class="hero-b2b__fact"><strong>T/T</strong><span>Trade Assurance</span></div>
+        </div>
+      </div>
+
+      <div class="hero-b2b__visual">
+        <div class="hero-b2b__visual-top">
+          <span>Референсная линейка / 2026</span>
+          <span>Исин, Уси · Китай</span>
+        </div>
+        <div class="hero-b2b__products" aria-label="Референсные модели посуды">
+          <div class="hero-b2b__product hero-b2b__product--tumbler">
+            <img class="hero-b2b__photo" src={tumbler.image} alt={tumbler.imageAlt} width="1200" height="1200" fetchpriority="high" />
+            <span class="hero-b2b__product-label">{tumbler.shortName} · Термокружка</span>
+          </div>
+          <div class="hero-b2b__product hero-b2b__product--bottle">
+            <img class="hero-b2b__photo" src={bottle.image} alt={bottle.imageAlt} width="1200" height="1200" fetchpriority="high" />
+            <span class="hero-b2b__product-label">{bottle.shortName} · Бутылка</span>
+          </div>
+          <div class="hero-b2b__product hero-b2b__product--jug">
+            <img class="hero-b2b__photo" src={jug.image} alt={jug.imageAlt} width="1200" height="1200" fetchpriority="high" />
+            <span class="hero-b2b__product-label">{jug.shortName} · Кувшин</span>
+          </div>
+        </div>
+        <div class="hero-b2b__visual-foot">
+          <span>Внутренняя колба 316 / внешний корпус 304</span>
+          <span>Отделка под заказ</span>
+          <span>Готово к экспорту</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="credential-bar">
+    <div class="credential-bar__inner">
+      <div class="credential">
+        <span class="credential__index">01</span>
+        <div><strong>Производство и торговля</strong><p>Производство, продажи и экспорт силами одной команды.</p></div>
+      </div>
+      <div class="credential">
+        <span class="credential__index">02</span>
+        <div><strong>Завод в Юнкане</strong><p>Прямой доступ к заводу при штаб-квартире в Исине.</p></div>
+      </div>
+      <div class="credential">
+        <span class="credential__index">03</span>
+        <div><strong>Персонализация OEM</strong><p>Ваш дизайн, логотип, отделка и упаковка.</p></div>
+      </div>
+      <div class="credential">
+        <span class="credential__index">04</span>
+        <div><strong>Поддержка экспорта</strong><p>T/T, Trade Assurance и отгрузочные документы.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="company-intro">
+        <div class="company-intro__media reveal">
+          <img src="/images/company.webp" alt="Ресепшен и брендовая стена компании ZCZR в Исине" width="1800" height="1013" loading="lazy" />
+          <div class="company-intro__badge"><img src="/images/zczr-logo.png" alt="ZCZR" width="848" height="220" /></div>
+          <span class="company-intro__caption">Фото компании предоставлено ZCZR</span>
+        </div>
+        <div class="company-intro__copy reveal reveal-delay-1">
+          <span class="eyebrow">Профиль компании</span>
+          <h2>Партнёр по посуде с <em>заводскими корнями.</em></h2>
+          <div class="company-intro__body">
+            <p>Wuxi Zhenchuang Zhuorui International Trade Co., Ltd. — производственно-торговая компания со штаб-квартирой в Исине, Уси, Цзянсу и производством в Юнкане, Чжэцзян. Мы сосредоточены на одной категории: посуда для напитков для брендов, дистрибьюторов и промо-программ.</p>
+            <p>Наша команда сочетает опыт международной торговли с прямым доступом к производству, поэтому вы можете пройти путь от образца-эталона до готовой к производству программы с одним контактным лицом. Мы работаем на принципах честности, инноваций и взаимовыгодного сотрудничества.</p>
+          </div>
+          <div class="company-facts">
+            <div class="company-fact"><span>Головной офис</span><strong>Исин, Уси, Цзянсу</strong></div>
+            <div class="company-fact"><span>Производство</span><strong>Завод в Юнкане</strong></div>
+            <div class="company-fact"><span>Специализация</span><strong>Посуда для напитков</strong></div>
+            <div class="company-fact"><span>Условия торговли</span><strong>T/T · Trade Assurance</strong></div>
+          </div>
+          <a class="text-link" href="/ru/about/">Подробнее о ZCZR <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Ассортимент посуды</span>
+          <h2>Одна категория.<br /><em>Создана для персонализации.</em></h2>
+          <p>Термокружки, стеклянные стаканы, чашки с мешалкой и пластиковые стаканы. Используйте эти референсные модели как отправную точку: цвета, логотипы, отделка и упаковка разрабатываются под вашу программу.</p>
+        </div>
+        <a class="text-link" href="/ru/collections/">Все модели <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="product-grid">
+        {featured.map((product, index) => (
+          <ProductCard product={product} index={index} lang="ru" />
+        ))}
+      </div>
+      <p class="range-note">Показаны референсные модели. Характеристики, MOQ, срок производства и персонализация подтверждаются по каждому проекту.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Что мы обеспечиваем</span>
+          <h2>От вашего брифа до <em>готовой к производству</em> программы.</h2>
+        </div>
+        <p>Одна категория — и вся практическая работа, стоящая за заказом под собственной торговой маркой: образцы, персонализация, контроль качества и экспортная упаковка.</p>
+      </div>
+
+      <div class="capability-grid">
+        <article class="capability-card reveal">
+          <div class="capability-card__top">
+            <span class="capability-card__num">01</span>
+            <span class="capability-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.2"/><path d="m16 15 4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+            </span>
+          </div>
+          <h3>Разработка OEM &amp; ODM</h3>
+          <p>Пришлите чертёж, образец-эталон или бриф по рынку. Мы обеспечиваем разработку цвета, логотипа, отделки и упаковки под вашу программу.</p>
+        </article>
+        <article class="capability-card reveal reveal-delay-1">
+          <div class="capability-card__top">
+            <span class="capability-card__num">02</span>
+            <span class="capability-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6L12 3Z" stroke="currentColor" stroke-width="1.2"/><path d="m9 11.5 2 2 4-4" stroke="currentColor" stroke-width="1.2"/></svg>
+            </span>
+          </div>
+          <h3>Качество на каждом этапе</h3>
+          <p>Входной контроль материалов, контроль в процессе производства и финальная проверка перед отгрузкой на соответствие утверждённому образцу.</p>
+        </article>
+        <article class="capability-card reveal reveal-delay-2">
+          <div class="capability-card__top">
+            <span class="capability-card__num">03</span>
+            <span class="capability-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c4-3.5 7-7 7-11a7 7 0 1 0-14 0c0 4 3 7.5 7 11Z" stroke="currentColor" stroke-width="1.2"/><path d="M9 10.5 11 13l4-5" stroke="currentColor" stroke-width="1.2"/></svg>
+            </span>
+          </div>
+          <h3>Оценка образцов</h3>
+          <p>Образцы перед производством для проверки материала, цвета и качества. Стоимость образцов и доставки подтверждается до отправки.</p>
+        </article>
+        <article class="capability-card reveal">
+          <div class="capability-card__top">
+            <span class="capability-card__num">04</span>
+            <span class="capability-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16v12H4zM4 8l4-4h8l4 4M9 12h6" stroke="currentColor" stroke-width="1.2"/></svg>
+            </span>
+          </div>
+          <h3>Экспортная упаковка</h3>
+          <p>Ударопрочная внутренняя упаковка и картонные коробки; для крупных или тяжёлых проектов — деревянные ящики или паллеты.</p>
+        </article>
+        <article class="capability-card reveal reveal-delay-1">
+          <div class="capability-card__top">
+            <span class="capability-card__num">05</span>
+            <span class="capability-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14v10H5zM8 7V5h8v2M8 17v2h8v-2" stroke="currentColor" stroke-width="1.2"/><path d="M9 12h6" stroke="currentColor" stroke-width="1.2"/></svg>
+            </span>
+          </div>
+          <h3>Условия торговли</h3>
+          <p>T/T и Alibaba Trade Assurance. Условия оплаты, документы и ответственность за перевозку мы подтверждаем в коммерческом предложении.</p>
+        </article>
+        <article class="capability-card reveal reveal-delay-2">
+          <div class="capability-card__top">
+            <span class="capability-card__num">06</span>
+            <span class="capability-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18 9.5 6l4 8 2.5-4L20 18H4Z" stroke="currentColor" stroke-width="1.2"/><circle cx="18.5" cy="5.5" r="1.4" fill="currentColor"/></svg>
+            </span>
+          </div>
+          <h3>Одно контактное лицо</h3>
+          <p>Одна торговая команда для спецификации, образцов, сопровождения заказа и отгрузки, поэтому вам не нужно согласовывать работу нескольких поставщиков.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Как мы работаем</span>
+          <h2>Пять шагов. <em>Одно контактное лицо.</em></h2>
+        </div>
+        <p>Каждая программа начинается со спецификации. Мы подтверждаем детали перед изготовлением образцов, а затем следим, чтобы качество и упаковка соответствовали утверждённому образцу.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <span class="process-step__num">01</span>
+          <h3>Расскажите о задаче</h3>
+          <p>Модель, объём, отделка, логотип, упаковка, целевой тираж и рынок.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-1">
+          <span class="process-step__num">02</span>
+          <h3>Изучите образец</h3>
+          <p>Стоимость образца и доставки согласована; материал и качество проверены на соответствие вашему брифу.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <span class="process-step__num">03</span>
+          <h3>Оформите заказ</h3>
+          <p>Спецификация, условия оплаты и график производства подтверждены в письменной форме.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-3">
+          <span class="process-step__num">04</span>
+          <h3>Производство и контроль</h3>
+          <p>Контроль в процессе производства и финальная предотгрузочная инспекция на соответствие утверждённому образцу.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-3">
+          <span class="process-step__num">05</span>
+          <h3>Упаковка и отгрузка</h3>
+          <p>Экспортная упаковка, отгрузочные документы и передача вашему или нашему форвардеру.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section quality-band" id="quality">
+    <div class="container quality-band__grid">
+      <div>
+        <span class="eyebrow eyebrow--light">Контроль качества</span>
+        <h2>Качество проверяется <em>на каждом этапе.</em></h2>
+        <p class="quality-band__lead">Наша команда проводит проверки качества на каждом этапе цепочки поставок, поэтому дальше идёт только продукция, соответствующая согласованной спецификации. Чем раньше найдена проблема, тем дешевле её устранить.</p>
+        <a class="btn btn--outline-light" href="/ru/contact/" style="margin-top: 28px;">Спросить о процессе контроля качества <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="quality-list">
+        <div class="quality-item">
+          <span>01</span>
+          <div><h3>Входной контроль материалов</h3><p>Сталь, крышки, уплотнители и покрытия проверяются до начала производства.</p></div>
+        </div>
+        <div class="quality-item">
+          <span>02</span>
+          <div><h3>Контроль в производстве</h3><p>Размеры, отделка и сборка проверяются в ходе производства.</p></div>
+        </div>
+        <div class="quality-item">
+          <span>03</span>
+          <div><h3>Проверка перед отгрузкой</h3><p>Финальная инспекция на соответствие утверждённому образцу, спецификации и упаковочному листу.</p></div>
+        </div>
+        <div class="quality-item">
+          <span>04</span>
+          <div><h3>Экспортная упаковка</h3><p>Ударопрочная упаковка и картонные коробки; ящики или паллеты, если этого требует проект.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spotlight">
+    <div class="spotlight__visual">
+      <span class="spotlight__number">Референсная модель / 01</span>
+      <img class="spotlight__photo" src={spotlight.image} alt={spotlight.imageAlt} width="1200" height="1200" loading="lazy" />
+    </div>
+    <div class="spotlight__copy">
+      <span class="eyebrow eyebrow--light">Основная модель</span>
+      <h2>{spotlight.shortName}.<br /><em>Начните с этой модели.</em></h2>
+      <p>Термокружка с ручкой объёмом 40 oz из текущей референсной линейки. Практичная отправная точка для программ посуды под собственной торговой маркой: размер, цвет, логотип и упаковку можно адаптировать под ваш бриф.</p>
+      <div class="company-facts" style="border-color: rgba(251,248,241,.22); background: rgba(251,248,241,.18); margin-top: 26px;">
+        <div class="company-fact" style="background: transparent; color: var(--paper);"><span style="color: rgba(251,248,241,.55);">Объём</span><strong style="color: var(--paper);">{spotlight.capacity}</strong></div>
+        <div class="company-fact" style="background: transparent; color: var(--paper);"><span style="color: rgba(251,248,241,.55);">Корпус</span><strong style="color: var(--paper);">Внутренняя колба 316 / внешний корпус 304</strong></div>
+        <div class="company-fact" style="background: transparent; color: var(--paper);"><span style="color: rgba(251,248,241,.55);">Персонализация</span><strong style="color: var(--paper);">OEM / ODM</strong></div>
+        <div class="company-fact" style="background: transparent; color: var(--paper);"><span style="color: rgba(251,248,241,.55);">MOQ</span><strong style="color: var(--paper);">По запросу</strong></div>
+      </div>
+      <div class="quote-band__actions" style="padding-top: 26px;">
+        <a class="btn btn--light" href="/ru/contact/">Запросить образец <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--outline-light" href={`/ru/products/${spotlight.slug}/`}>Смотреть модель</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Вопросы закупщиков</span>
+          <h2>Детали, о которых <em>спрашивают закупщики.</em></h2>
+        </div>
+        <a class="text-link" href="/ru/contact/#faq">Все вопросы <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Вы завод или торговая компания?</summary>
+          <p>Мы производственно-торговая компания, которая объединяет производство, продажи и экспорт. Наша штаб-квартира находится в Исине, Уси, а завод — в Юнкане, Чжэцзян.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли получить образцы до заказа?</summary>
+          <p>Да. Образцы можно использовать для проверки материала и качества. Стоимость образцов и доставки подтверждается до отправки.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Вы можете изготовить изделие по нашему дизайну?</summary>
+          <p>Да. Мы принимаем персонализацию OEM. Пришлите дизайн, логотип, образец-эталон или идею, и мы подтвердим, что можно разработать и изготовить в виде образца.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Какие способы оплаты вы принимаете?</summary>
+          <p>T/T и Alibaba Trade Assurance. Условия оплаты, документы и ответственность за перевозку подтверждаются в коммерческом предложении.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Как упаковываются товары на экспорт?</summary>
+          <p>Для небольших изделий используется ударопрочная внутренняя упаковка и картонные коробки. Для крупных или тяжёлых проектов возможны деревянные ящики или паллеты. Упаковка подтверждается с учётом требований вашего проекта.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Из какого материала изготовлена посуда?</summary>
+          <p>В нашем термоассортименте используются внутренние колбы из нержавеющей стали 316 и внешние корпуса из нержавеющей стали 304. Точная отделка и конструкция подтверждаются по каждой модели.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <div class="container quote-band__inner">
+      <div>
+        <span class="eyebrow eyebrow--light">Начать проект</span>
+        <h2>Есть модель на примете?<br /><em>Давайте её сделаем.</em></h2>
+        <p>Пришлите референс, целевой тираж и рынок. Мы вернёмся со спецификацией, планом образцов и дальнейшими шагами.</p>
+      </div>
+      <div class="quote-band__actions">
+        <a class="btn btn--light" href="/ru/contact/">Запросить цену <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--outline-light" href={`mailto:${primaryContact.email}`}>Написать нашей команде</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

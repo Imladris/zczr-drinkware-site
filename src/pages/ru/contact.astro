@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { products } from '../../data/products';
+import { localizeProduct } from '../../i18n/products.es';
+import { companyContacts } from '../../data/contacts';
+
+const localizedProducts = products.map((product) => localizeProduct(product, 'ru'));
+---
+
+<BaseLayout
+  title="Контакты"
+  description="Свяжитесь с ZCZR по вопросам OEM- и ODM-посуды для напитков, образцов, спецификаций, упаковки или действующего заказа. Исин, Уси, Цзянсу, Китай."
+  current="contact"
+  lang="ru"
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__top">
+        <span class="eyebrow">Контакты / Начнём разговор</span>
+        <span class="page-hero__meta">Исин, Уси · Китай</span>
+      </div>
+      <h1>Расскажите о <em>вашем проекте.</em></h1>
+      <div class="page-hero__bottom">
+        <p>Укажите модель, объём, отделку, логотип, целевое количество и рынок. Мы подтвердим спецификацию, порядок получения образцов и дальнейшие шаги. Каждый запрос читает наша команда по работе с клиентами.</p>
+        <div class="page-hero__meta"><span>OEM / ODM</span><span>Ответ в течение 2 рабочих дней</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container contact-grid">
+      <div class="contact-intro">
+        <span class="eyebrow">Как с нами связаться</span>
+        <h2>Прямая связь <em>с командой.</em></h2>
+        <p>Без блуждания по тикет-системам. Расскажите, что вы закупаете, и мы подскажем подходящую референсную модель, план образцов или вариант упаковки.</p>
+
+        <div class="contact-details">
+          {companyContacts.map((contact, index) => (
+            <Fragment>
+              <div class="contact-detail">
+                <span>{index === 0 ? 'Основной e-mail' : 'Дополнительный e-mail'}</span>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </div>
+              <div class="contact-detail">
+                <span>{index === 0 ? 'Основной телефон' : 'Дополнительный телефон'}</span>
+                <a href={`tel:${contact.tel}`}>{contact.phone}</a>
+              </div>
+            </Fragment>
+          ))}
+          <div class="contact-detail"><span>Штаб-квартира</span><span>Исин, Уси, Цзянсу, Китай</span></div>
+          <div class="contact-detail"><span>Производство</span><span>Завод в Юнкане, Чжэцзян</span></div>
+          <div class="contact-detail"><span>Условия сделки</span><span>T/T · Alibaba Trade Assurance</span></div>
+          <div class="contact-detail"><span>Образцы</span><span>Доступны; стоимость и доставка подтверждаются</span></div>
+          <div class="contact-detail"><span>Часы работы</span><span>Понедельник–пятница, 9:00–17:00 по китайскому стандартному времени</span></div>
+        </div>
+      </div>
+
+      <form class="contact-form" data-contact-form action="/api/contact" method="post" data-fallback-email={companyContacts[0].email}>
+        <span class="eyebrow">Отправить бриф</span>
+        <input type="hidden" name="locale" value="ru" />
+        <input type="hidden" name="page" value="/ru/contact/" />
+        <div class="hp-field" aria-hidden="true">
+          <label for="website-ru">Сайт</label>
+          <input id="website-ru" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="form-row" style="margin-top: 22px;">
+          <div class="field">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Ваше имя" required />
+          </div>
+          <div class="field">
+            <label for="email">Рабочий e-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="company">Компания</label>
+            <input id="company" name="company" type="text" autocomplete="organization" placeholder="Название компании" required />
+          </div>
+          <div class="field">
+            <label for="country">Страна</label>
+            <input id="country" name="country" type="text" autocomplete="country-name" placeholder="Россия" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="topic">Тема</label>
+            <select id="topic" name="topic">
+              <option>Проект OEM / ODM</option>
+              <option>Запрос образцов</option>
+              <option>Вопрос по спецификации</option>
+              <option>Упаковка</option>
+              <option>Действующий заказ</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="product">Референсная модель</label>
+            <select id="product" name="product">
+              <option>Пока не определена</option>
+              {localizedProducts.map((product) => <option>{product.name}</option>)}
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="quantity">Целевое количество</label>
+          <input id="quantity" name="quantity" type="text" placeholder="например, 1 000 шт." />
+        </div>
+        <div class="field">
+          <label for="message">Бриф</label>
+          <textarea id="message" name="message" placeholder="Модель или референс, объём, отделка, логотип, упаковка, целевой рынок и сроки." required></textarea>
+        </div>
+        <label class="form-check">
+          <input type="checkbox" name="consent" required />
+          <span>Я согласен на связь по этому запросу и на обработку моих данных для ответа на него.</span>
+        </label>
+        <button class="btn btn--solid" type="submit">Отправить запрос <span aria-hidden="true">↗</span></button>
+        <div class="form-feedback" data-contact-note role="status" aria-live="polite" tabindex="-1" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Частые вопросы</span>
+          <h2>Перед тем как <em>написать.</em></h2>
+        </div>
+        <p>Несколько ответов, которые мы даём чаще всего. Если вашего вопроса здесь нет, форма выше — самый быстрый способ связаться с нами.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Вы завод или торговая компания?</summary>
+          <p>Мы производственно-торговая компания, которая объединяет производство, продажи и экспорт. Наша штаб-квартира находится в Исине (Уси), а завод — в Юнкане (Чжэцзян).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли получить образцы до заказа?</summary>
+          <p>Да. Образцы можно использовать для проверки материала и качества. Стоимость образцов и доставки подтверждается перед отправкой.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Можете изготовить изделие по нашему дизайну?</summary>
+          <p>Да. Мы принимаем OEM-персонализацию. Пришлите дизайн, логотип, референсный образец или идею, и мы подтвердим, что можно разработать и изготовить в виде образца.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Какие способы оплаты вы принимаете?</summary>
+          <p>T/T и Alibaba Trade Assurance. Условия оплаты, документы и ответственность за доставку фиксируются в коммерческом предложении.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Как упаковываются товары на экспорт?</summary>
+          <p>Для небольших изделий используется ударопрочная внутренняя упаковка и картонные коробки. Для крупных или тяжёлых проектов могут применяться деревянные ящики или паллеты. Упаковка подтверждается с учётом требований вашего проекта.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Каковы MOQ и срок производства?</summary>
+          <p>MOQ и сроки производства зависят от модели, персонализации и объёма заказа. Оба параметра фиксируются в коммерческом предложении после согласования спецификации.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Из какого материала сделана посуда?</summary>
+          <p>В нашем термоассортименте используются внутренние колбы из нержавеющей стали 316 и внешние корпуса из нержавеющей стали 304. Точная отделка и конструкция подтверждаются по каждой модели.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

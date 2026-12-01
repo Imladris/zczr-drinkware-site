@@ -5,7 +5,7 @@ export default defineConfig({
   site: 'https://zczr.com.cn',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404/') })],
   build: {
     format: 'directory',
   },

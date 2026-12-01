@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Newsletter from '../../components/Newsletter.astro';
+---
+
+<BaseLayout
+  title="Компания"
+  description="Wuxi Zhenchuang Zhuorui International Trade Co., Ltd. — производственно-торговая компания в Исине (Уси, Цзянсу), специализирующаяся на OEM- и ODM-посуде для напитков."
+  current="about"
+  lang="ru"
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__top">
+        <span class="eyebrow">Компания / Wuxi Zhenchuang Zhuorui</span>
+        <span class="page-hero__meta">Штаб-квартира в Исине · Завод в Юнкане</span>
+      </div>
+      <h1>Фокус на посуде. <em>Прямая связь с заводом.</em></h1>
+      <div class="page-hero__bottom">
+        <p>Производственно-торговая компания, построенная вокруг одной категории: посуда для напитков для брендов, дистрибьюторов и промо-программ.</p>
+        <div class="page-hero__meta"><span>Производство и торговля</span><span>OEM / ODM</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="about-image reveal" style="margin-top: 0; margin-bottom: clamp(40px, 6vw, 72px);">
+        <img src="/images/company.webp" alt="Зона ресепшн и брендовая стена ZCZR" width="1800" height="1013" fetchpriority="high" />
+      </div>
+      <div class="about-intro">
+        <div class="reveal">
+          <span class="eyebrow">Кто мы</span>
+          <h2>Одна категория. <em>Одна ответственная команда.</em></h2>
+        </div>
+        <div class="about-intro__body reveal reveal-delay-1">
+          <p>Wuxi Zhenchuang Zhuorui International Trade Co., Ltd. — производственно-торговая компания со штаб-квартирой в Исине (Уси, Цзянсу) и производством в Юнкане (Чжэцзян). Мы объединяем производство, продажи и экспорт посуды для напитков.</p>
+          <p>Наш фокус намеренно узок: термокружки, стеклянные стаканы, чашки с мешалкой и пластиковые стаканы. Благодаря этому мы тратим время на детали, которые важны закупщику: конструкцию, отделку, логотип, образец, упаковку и отгрузку.</p>
+          <p>Наша команда сочетает опыт международной торговли с доступом к производству. Мы сопровождаем закупщиков на этапах согласования спецификации, изготовления образцов, ведения заказа и оформления экспортных документов — с одним контактным лицом от первого брифа до отгрузки.</p>
+          <a class="text-link" href="/ru/collections/">Посмотреть референсный ассортимент <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Как мы работаем</span>
+          <h2>Всё строится вокруг <em>рабочего дня закупщика.</em></h2>
+        </div>
+        <p>Мы держим процесс практичным: подтверждаем спецификацию, утверждаем образец, контролируем качество и делаем отгрузку предсказуемой.</p>
+      </div>
+      <div class="values-grid">
+        <article class="value-card reveal">
+          <span>01</span>
+          <h3>Фокус вместо широты</h3>
+          <p>Одна категория означает, что наша команда, образцы и проверки качества сосредоточены на посуде для напитков, а не распылены на несвязанные товары.</p>
+        </article>
+        <article class="value-card reveal reveal-delay-1">
+          <span>02</span>
+          <h3>Доступ к производству</h3>
+          <p>Штаб-квартира в Исине работает с производством в Юнкане (Чжэцзян), давая закупщикам прямой канал между коммерческим брифом и цехом.</p>
+        </article>
+        <article class="value-card reveal reveal-delay-2">
+          <span>03</span>
+          <h3>Качество на каждом этапе</h3>
+          <p>Входной контроль материалов, контроль в процессе производства и проверки перед отгрузкой — часть заказа, а не запоздалая мысль.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Факты о компании</span>
+          <h2>Все детали — <em>в одном месте.</em></h2>
+        </div>
+      </div>
+      <div class="company-facts" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="company-fact"><span>Юридическое название</span><strong>Wuxi Zhenchuang Zhuorui International Trade Co., Ltd.</strong></div>
+        <div class="company-fact"><span>Название на китайском</span><strong>无锡臻创卓锐国际贸易有限公司</strong></div>
+        <div class="company-fact"><span>Штаб-квартира</span><strong>Исин, Уси, Цзянсу, Китай</strong></div>
+        <div class="company-fact"><span>Производство</span><strong>Завод в Юнкане, Чжэцзян</strong></div>
+        <div class="company-fact"><span>Модель бизнеса</span><strong>Производство и торговля</strong></div>
+        <div class="company-fact"><span>Фокус продукции</span><strong>Посуда для напитков</strong></div>
+        <div class="company-fact"><span>Персонализация</span><strong>OEM / ODM</strong></div>
+        <div class="company-fact"><span>Оплата</span><strong>T/T · Alibaba Trade Assurance</strong></div>
+        <div class="company-fact"><span>Образцы</span><strong>Доступны; доставка подтверждается</strong></div>
+        <div class="company-fact"><span>Упаковка</span><strong>Картонные коробки; ящики или паллеты</strong></div>
+      </div>
+
+      <div class="quote-block reveal">
+        <blockquote>«Честность, инновации и <em>взаимовыгодное сотрудничество.</em>»</blockquote>
+        <cite>Философия работы ZCZR</cite>
+      </div>
+    </div>
+  </section>
+
+  <Newsletter lang="ru" />
+</BaseLayout>

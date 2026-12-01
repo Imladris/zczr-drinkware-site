@@ -9,17 +9,16 @@ const modelCount = String(products.length).padStart(2, '0');
 const categoryCount = String(Object.keys(ui.es.categories).length).padStart(2, '0');
 const filters = [
   { value: 'all', label: 'Todos los modelos' },
-  { value: 'tumblers', label: ui.es.categories.tumblers },
-  { value: 'bottles', label: ui.es.categories.bottles },
-  { value: 'jugs', label: ui.es.categories.jugs },
-  { value: 'kettles', label: ui.es.categories.kettles },
-  { value: 'coffee', label: ui.es.categories.coffee },
+  { value: 'insulated', label: ui.es.categories.insulated },
+  { value: 'glass', label: ui.es.categories.glass },
+  { value: 'mixing', label: ui.es.categories.mixing },
+  { value: 'plastic', label: ui.es.categories.plastic },
 ];
 ---
 
 <BaseLayout
-  title="Gama de menaje isotérmico"
-  description="Descubre los modelos de referencia de ZCZR para menaje isotérmico OEM y ODM: vasos, botellas, jarras, teteras y tazas de café de acero inoxidable."
+  title="Gama de menaje"
+  description="Descubre los modelos de referencia de ZCZR para menaje OEM y ODM: vasos isotérmicos, vasos de vidrio, vasos mezcladores y vasos de plástico."
   current="shop"
   lang="es"
 >
@@ -31,7 +30,7 @@ const filters = [
       </div>
       <h1>Una gama <em>enfocada.</em></h1>
       <div class="page-hero__bottom">
-        <p>Treinta y cuatro modelos de referencia de vasos, botellas, jarras, teteras y tazas de café. Úsalos como punto de partida; colores, logotipos, acabados, capacidades y embalaje se desarrollan para tu programa.</p>
+        <p>Modelos de referencia de vasos isotérmicos, vasos de vidrio, vasos mezcladores y vasos de plástico. Úsalos como punto de partida; colores, logotipos, acabados, capacidades y embalaje se desarrollan para tu programa.</p>
         <div class="page-hero__meta">
           <span>{modelCount} modelos</span>
           <span>{categoryCount} categorías</span>

@@ -9,17 +9,16 @@ const modelCount = String(products.length).padStart(2, '0');
 const categoryCount = String(Object.keys(ui.fr.categories).length).padStart(2, '0');
 const filters = [
   { value: 'all', label: 'Tous les modèles' },
-  { value: 'tumblers', label: ui.fr.categories.tumblers },
-  { value: 'bottles', label: ui.fr.categories.bottles },
-  { value: 'jugs', label: ui.fr.categories.jugs },
-  { value: 'kettles', label: ui.fr.categories.kettles },
-  { value: 'coffee', label: ui.fr.categories.coffee },
+  { value: 'insulated', label: ui.fr.categories.insulated },
+  { value: 'glass', label: ui.fr.categories.glass },
+  { value: 'mixing', label: ui.fr.categories.mixing },
+  { value: 'plastic', label: ui.fr.categories.plastic },
 ];
 ---
 
 <BaseLayout
-  title="Gamme de gobelets isothermes"
-  description="Découvrez les modèles de référence ZCZR pour les gobelets isothermes OEM et ODM : gobelets, bouteilles, cruches, bouilloires et tasses à café en acier inoxydable."
+  title="Gamme de gobelets"
+  description="Découvrez les modèles de référence ZCZR pour la gamme OEM et ODM : gobelets isothermes, verres, gobelets mélangeurs et gobelets en plastique."
   current="shop"
   lang="fr"
 >
@@ -31,7 +30,7 @@ const filters = [
       </div>
       <h1>Une gamme <em>ciblée.</em></h1>
       <div class="page-hero__bottom">
-        <p>Trente-quatre modèles de référence de gobelets, bouteilles, cruches, bouilloires et tasses à café. Utilisez-les comme point de départ ; couleurs, logos, finitions, capacités et emballage sont développés pour votre programme.</p>
+        <p>Modèles de référence de gobelets isothermes, verres, gobelets mélangeurs et gobelets en plastique. Utilisez-les comme point de départ ; couleurs, logos, finitions, capacités et emballage sont développés pour votre programme.</p>
         <div class="page-hero__meta">
           <span>{modelCount} modèles</span>
           <span>{categoryCount} catégories</span>
